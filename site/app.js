@@ -16,7 +16,7 @@
   // ------------------------------------------------------------ 1. messages
   var CONTACT = 'email zimaofficial001@gmail.com or WhatsApp +234 808 063 3426';
   // Gate fee is paid by bank transfer; an admin marks the ticket Paid.
-  var PAYMENT = { bank: 'OPay', number: '7044916819', name: 'Obirai Ozioma', amount: '\u20a63,000' };
+  var PAYMENT = { bank: 'OPay', number: '7044916819', name: 'Obirai Ozioma', amount: '\u20a61,500' };
   var MESSAGES = {
     createdYes: function (name, code) {
       return ['Registration received',
@@ -225,7 +225,7 @@
     var shown = name.length > 32 ? name.slice(0, 31) + '\u2026' : name;
     g.fillText(shown, W / 2, ty + 52);
     g.font = '22px "Space Grotesk", system-ui, sans-serif'; g.fillStyle = '#444';
-    g.fillText('22 December 2026 \u00b7 National Children\u2019s Park, Abuja', W / 2, ty + 96);
+    g.fillText('16 December 2026 \u00b7 National Children\u2019s Park, Abuja', W / 2, ty + 96);
     g.fillText('Valid once payment is confirmed. One entry only.', W / 2, ty + 130);
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', 'Ticket QR code for ' + code);

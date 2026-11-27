@@ -205,7 +205,7 @@ test('valid "yes" submit: button disabled while sending, correct payload, succes
   assert.equal(await page.isDisabled('#send'), false);
   const text = await resultText(page);
   assert.match(text, /Registration received/);
-  assert.match(text, /Pay the ₦3,000 gate fee by bank transfer/);
+  assert.match(text, /Pay the ₦1,500 gate fee by bank transfer/);
   assert.doesNotMatch(text, /PAYMENT INSTRUCTIONS TO BE ADDED/);
   assert.equal(await page.getAttribute('#result', 'role'), 'status');
   assert.equal(calls.length, 1);
@@ -314,11 +314,13 @@ test('sponsors card with WhatsApp link', async () => {
   await context.close();
 });
 
-test('the gate fee shown is ₦3,000 (the old ₦1,000 line is gone)', async () => {
+test('the gate fee shown is ₦1,500 (the old ₦1,000 line is gone)', async () => {
   const { page, context } = await openPage(null);
   const text = await page.locator('body').innerText();
   assert.doesNotMatch(text, /1,000/);
-  assert.match(text, /Gate fee is ₦3,000 per person\. No refunds\./i);
+  assert.match(text, /Gate fee is ₦1,500 per person\. No refunds\./i);
+  assert.match(text, /16th December 2026/);
+  assert.doesNotMatch(text, /3,000|22nd December|22 December/);
   assert.match(await page.innerText('.ticket .stub'), /Gate fee/i);
   assert.doesNotMatch(text, /Admit one/i);
   await context.close();
@@ -357,7 +359,7 @@ test('payment: OPay bank details with the ticket code as narration; Copy buttons
   await page.click('#send');
   await page.waitForSelector('#result .pay-box');
   const box = await page.innerText('#result .pay-box');
-  for (const part of [/Pay ₦3,000 gate fee/, /Bank\s+OPay/, /Account number\s+7044916819/, /Account name\s+Obirai Ozioma/, /Amount\s+₦3,000/, /Narration\s+MF-0042/, /Use your ticket code MF-0042 as the transfer narration/, /No refunds/])
+  for (const part of [/Pay ₦1,500 gate fee/, /Bank\s+OPay/, /Account number\s+7044916819/, /Account name\s+Obirai Ozioma/, /Amount\s+₦1,500/, /Narration\s+MF-0042/, /Use your ticket code MF-0042 as the transfer narration/, /No refunds/])
     assert.match(box, part);
   await page.click('button[aria-label="Copy account number"]');
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), '7044916819');
