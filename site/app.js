@@ -16,7 +16,7 @@
   // ------------------------------------------------------------ 1. messages
   var CONTACT = 'email zimaofficial001@gmail.com or WhatsApp +234 808 063 3426';
   // Gate fee is paid by bank transfer; an admin marks the ticket Paid.
-  var PAYMENT = { bank: 'OPay', number: '7044916819', name: 'Obirai Ozioma', amount: '\u20a61,500' };
+  var PAYMENT = { bank: 'Zenith Bank', number: '2435464091', name: 'Obirai Ozioma', amount: '\u20a61,500' };
   var MESSAGES = {
     createdYes: function (name, code) {
       return ['Registration received',

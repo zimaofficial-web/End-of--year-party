@@ -352,17 +352,17 @@ test('"yes" ticket: code + QR shown; QR decodes to MIVAFEST1:<token> with the ga
   await context.close();
 });
 
-test('payment: OPay bank details with the ticket code as narration; Copy buttons copy the right values', async () => {
+test('payment: Zenith Bank details with the ticket code as narration; Copy buttons copy the right values', async () => {
   const { page, context, problems } = await openPage(okJson({ status: 'created', ticket_code: 'MF-0042', ticket_token: TOKEN }));
   await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base });
   await fillValid(page, 'yes');
   await page.click('#send');
   await page.waitForSelector('#result .pay-box');
   const box = await page.innerText('#result .pay-box');
-  for (const part of [/Pay ₦1,500 gate fee/, /Bank\s+OPay/, /Account number\s+7044916819/, /Account name\s+Obirai Ozioma/, /Amount\s+₦1,500/, /Narration\s+MF-0042/, /Use your ticket code MF-0042 as the transfer narration/, /No refunds/])
+  for (const part of [/Pay ₦1,500 gate fee/, /Bank\s+Zenith Bank/, /Account number\s+2435464091/, /Account name\s+Obirai Ozioma/, /Amount\s+₦1,500/, /Narration\s+MF-0042/, /Use your ticket code MF-0042 as the transfer narration/, /No refunds/])
     assert.match(box, part);
   await page.click('button[aria-label="Copy account number"]');
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), '7044916819');
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), '2435464091');
   await page.waitForFunction(() => document.querySelector('button[aria-label="Copy account number"]').textContent === 'Copied');
   await page.click('button[aria-label="Copy ticket code"]');
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'MF-0042');
@@ -384,7 +384,7 @@ test('payment box is not shown for "no", duplicates, or the honeypot', async () 
     await page.click('#send');
     await page.waitForFunction(() => !document.getElementById('result').hidden);
     assert.equal(await page.locator('#result .pay-box').count(), 0, JSON.stringify(reply));
-    assert.doesNotMatch(await resultText(page), /7044916819/);
+    assert.doesNotMatch(await resultText(page), /2435464091/);
     await context.close();
   }
 });

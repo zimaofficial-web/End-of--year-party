@@ -52,7 +52,7 @@ PSQL="sudo -u postgres psql" bash scripts/test-db.sh
 
 ## Payment
 
-Gate fee ₦3,000 by bank transfer (OPay 7044916819, Obirai Ozioma), ticket code as narration. Details live in `PAYMENT` in `site/app.js`. Admins tick **Mark paid** after checking the bank app.
+Gate fee ₦1,500 by bank transfer (Zenith Bank 2435464091, Obirai Ozioma), ticket code as narration. Details live in `PAYMENT` in `site/app.js`. Admins tick **Mark paid** after checking the bank app.
 
 ## Placeholders still to fill
 
