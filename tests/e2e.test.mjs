@@ -320,6 +320,8 @@ test('the gate fee shown is ₦1,500 (the old ₦1,000 line is gone)', async () 
   assert.doesNotMatch(text, /1,000/);
   assert.match(text, /Gate fee is ₦1,500 per person\. No refunds\./i);
   assert.match(text, /16th December 2026/);
+  assert.match(text, /11 AM – 5:30 PM/);
+  assert.doesNotMatch(text, /10 AM/);
   assert.doesNotMatch(text, /3,000|22nd December|22 December/);
   assert.match(await page.innerText('.ticket .stub'), /Gate fee/i);
   assert.doesNotMatch(text, /Admit one/i);
