@@ -225,7 +225,7 @@
     var shown = name.length > 32 ? name.slice(0, 31) + '\u2026' : name;
     g.fillText(shown, W / 2, ty + 52);
     g.font = '22px "Space Grotesk", system-ui, sans-serif'; g.fillStyle = '#444';
-    g.fillText('16 December 2026 \u00b7 National Children\u2019s Park, Abuja', W / 2, ty + 96);
+    g.fillText('16 December 2026 \u00b7 Millennium Park, Abuja', W / 2, ty + 96);
     g.fillText('Valid once payment is confirmed. One entry only.', W / 2, ty + 130);
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', 'Ticket QR code for ' + code);
