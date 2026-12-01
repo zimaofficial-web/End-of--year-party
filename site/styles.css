@@ -1,128 +1,141 @@
-/* Miva colours: navy background, red highlights, sky-blue text accents.
-   --red-btn is a slightly darker red so white button text passes 4.5:1. */
-:root{--bg:#09314F;--deep:#06233A;--accent:#38BDF8;--red:#E43B31;--red-btn:#D0302A;--red-hover:#B92A24;--cream:#F6F1E6;--ink:#0B1530}
+/* Miva Stars 2026 Wrap Party, styled to match the school's official flyer:
+   deep navy page, tan accent, red for the gate fee and buttons, navy cards
+   with a red marker. Text colours are checked for contrast (white on navy
+   16:1, tan on navy 6.2:1, tan on card 5.2:1, white on button red 5.1:1). */
+:root{
+  --bg:#022239;          /* page */
+  --card:#09304F;        /* cards, form */
+  --line:#5C7A93;        /* card borders (3.6:1 vs page) */
+  --tan:#B89A82;         /* accent text */
+  --red:#DE3D33;         /* markers, shapes */
+  --red-btn:#D0302A;     /* filled red with white text (5.07:1) */
+  --red-hover:#B92A24;
+  --white:#FFFFFF;
+  --muted:#C9D3DC;
+  --ink:#0B1530;
+  --focus:#38BDF8;
+  --head:'Jost',system-ui,sans-serif;
+  --body:'Poppins',system-ui,sans-serif;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--cream);font-family:'Space Grotesk',system-ui,sans-serif;font-size:18px;line-height:1.55;overflow-x:hidden}
-a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:700;z-index:10}
+body{margin:0;background:var(--bg);color:var(--white);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden}
+a{color:var(--tan)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--tan);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:600;z-index:10}
 .skip:focus{left:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
-.eyebrow{font-size:14px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin:0}
+h1,h2,h3{font-family:var(--head)}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding:72px 0 64px}
-.hero .ring{position:absolute;border-radius:50%;pointer-events:none}
-.r1{width:300px;height:300px;right:-120px;top:-150px;background:var(--red)}
-.r2{width:200px;height:200px;right:-70px;top:-100px;background:var(--bg)}
-.r3{width:110px;height:110px;right:-25px;top:-55px;background:var(--accent)}
-.hero .wrap{position:relative}
-h1{margin:14px 0 0;font-size:clamp(64px,13vw,130px);line-height:.86;letter-spacing:-.04em;text-transform:uppercase}
-.t-miva,.t-year,.t-wp{display:block}
-.t-year{font-size:.36em;letter-spacing:.02em;line-height:1;margin:.14em 0 .1em}
-.t-wp{color:var(--accent)}
-.t-wrap,.t-party{display:inline-block}
-.sub{font-size:clamp(22px,4.4vw,40px);font-weight:500;letter-spacing:.02em;text-transform:uppercase;margin:18px 0 0}
-.organised{font-size:15px;margin:14px 0 0;color:rgba(246,241,230,.85)}
-.tag{font-size:clamp(17px,2.6vw,24px);margin:10px 0 0;color:rgba(246,241,230,.88);max-width:620px}
-.cta{display:inline-block;margin-top:32px;background:var(--red-btn);color:#fff;font-weight:700;text-decoration:none;padding:16px 32px;border-radius:999px;letter-spacing:.1em;text-transform:uppercase;font-size:16px;min-height:44px}
+.hero{padding:64px 0 40px}
+.eyebrow{font-size:13px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--tan);margin:0}
+h1{margin:14px 0 0;font-size:clamp(46px,10vw,104px);line-height:.95;letter-spacing:-.01em;text-transform:uppercase;font-weight:700}
+.t-miva,.t-line2{display:block}
+.t-line2{color:var(--tan);font-size:.62em;margin-top:.12em}
+.t-year,.t-wp,.t-wrap,.t-party{display:inline-block}
+.tag{font-size:clamp(17px,2.4vw,22px);margin:18px 0 0;color:var(--muted)}
+.chips{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{border:1.5px solid #8FA3B5;border-radius:999px;padding:6px 18px;font-size:14px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.cta{display:inline-flex;align-items:center;margin-top:28px;background:var(--red-btn);color:var(--white);font-weight:600;text-decoration:none;padding:14px 30px;border-radius:999px;letter-spacing:.08em;text-transform:uppercase;font-size:15px;min-height:48px}
 .cta:hover{background:var(--red-hover)}
-@media(max-width:700px){.r1{width:240px;height:240px;right:-110px;top:-120px}.r2{width:160px;height:160px;right:-70px;top:-80px}.r3{width:86px;height:86px;right:-33px;top:-43px}}
+
+/* photo strip from the flyer, with its diagonal bottom edge */
+.strip{line-height:0;background:var(--bg)}
+.strip img{display:block;width:100%;height:auto;min-height:150px;max-height:360px;object-fit:cover;object-position:center bottom}
 
 /* sections */
-section{padding:56px 0}
-h2{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:8px 0 24px;letter-spacing:-.01em}
-.lead{font-size:clamp(19px,2.4vw,23px);max-width:700px;margin:0}
-.chips{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:12px}
-.chips li{border:2px solid var(--accent);border-radius:999px;padding:8px 20px;font-weight:500}
-dl.facts{margin:0;border-top:2px solid rgba(246,241,230,.25)}
-.facts div{display:flex;gap:24px;align-items:baseline;padding:18px 0;border-bottom:2px solid rgba(246,241,230,.25);flex-wrap:wrap}
-.facts dt{width:120px;font-size:14px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent)}
-.facts dd{margin:0;font-size:clamp(22px,3.6vw,32px);font-weight:700}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:8px}
-.card{background:var(--deep);border-radius:18px;padding:24px}
-.card h3{margin:0 0 8px;font-size:22px;color:var(--accent)}
-.card p{margin:0}
+section{padding:40px 0}
+h2{font-size:clamp(26px,4.4vw,38px);line-height:1.1;margin:0 0 10px;font-weight:700}
+h2.caps{text-transform:uppercase;letter-spacing:.01em}
+.lead{font-size:clamp(16px,2vw,19px);max-width:700px;margin:0;color:var(--muted)}
 
-/* ticket */
-.ticket{display:flex;background:var(--cream);color:var(--bg);border-radius:20px;overflow:hidden;flex-wrap:wrap}
-.ticket .main{flex:1 1 300px;padding:28px 32px;border-right:3px dashed var(--red)}
-.ticket .main p{margin:0}
-.ticket .stub{flex:0 0 240px;background:var(--red-btn);color:#fff;padding:28px 24px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.ticket .k{font-size:13px;font-weight:700;letter-spacing:.25em;text-transform:uppercase}
-.ticket .big{font-size:clamp(32px,6vw,44px);font-weight:700;text-transform:uppercase;line-height:1;margin:8px 0}
-.ticket .price{font-size:56px;font-weight:700;line-height:1}
-@media(max-width:700px){.ticket .main{border-right:0;border-bottom:3px dashed var(--red)}.ticket .stub{flex-basis:100%}}
-.notice{font-size:23px;font-weight:700;margin:24px 0 0}
+/* date / time / venue / dress code: flyer-style cards with a red marker */
+dl.facts{margin:0;display:grid;grid-template-columns:1fr;gap:16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.fact dt{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--tan);border-left:3px solid var(--red);padding-left:10px;margin-left:-13px}
+.fact dd{margin:8px 0 0;font-family:var(--head);font-size:clamp(20px,2.8vw,26px);font-weight:700;line-height:1.25}
+
+.cards{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
+/* two columns like the flyer once there is room */
+@media(min-width:640px){dl.facts,.cards{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.card h3{margin:0 0 6px;font-size:20px;color:var(--tan);text-transform:uppercase;letter-spacing:.03em}
+.card p{margin:0;font-size:15px;color:var(--muted)}
+
+/* gate fee */
+.fee{background:var(--red-btn);border-radius:18px;padding:28px 32px;max-width:640px}
+.fee-k{margin:0;font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.fee-price{margin:6px 0 4px;font-family:var(--head);font-size:clamp(56px,10vw,84px);font-weight:700;line-height:1}
+.fee-note{margin:0;font-size:17px}
 
 /* form */
-form{background:var(--deep);border-radius:20px;padding:32px;max-width:640px}
-@media(max-width:480px){form{padding:24px 18px}}
-.field{margin-bottom:22px}
-label,legend{display:block;font-weight:700;margin-bottom:8px;font-size:17px}
-.opt{font-weight:400;color:rgba(246,241,230,.75)}
-input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;font-size:18px;padding:14px 16px;border-radius:10px;border:2px solid transparent;background:var(--cream);color:var(--ink);min-height:48px}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;max-width:640px}
+@media(max-width:480px){form{padding:22px 16px}.fee{padding:24px 20px}}
+.field{margin-bottom:20px}
+label,legend{display:block;font-weight:600;margin-bottom:8px;font-size:16px}
+.opt{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;font-size:17px;padding:13px 15px;border-radius:10px;border:2px solid transparent;background:var(--white);color:var(--ink);min-height:48px}
 textarea{min-height:96px;resize:vertical}
 input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#C62828;background:#FFF1EF}
 .err{color:#FFB4AB;font-weight:500;margin:6px 0 0;font-size:15px;min-height:0}
 .err:before{content:"\26A0\00a0"}
 .err:empty{display:none}
-.err-consent{margin:-12px 0 20px}
-fieldset{border:0;padding:0;margin:0 0 22px}
+.err-consent{margin:-8px 0 16px}
+fieldset{border:0;padding:0;margin:0 0 20px}
 .radios{display:flex;gap:12px;flex-wrap:wrap}
-.radios label{display:flex;align-items:center;gap:10px;margin:0;font-weight:500;background:var(--cream);color:var(--ink);padding:12px 20px;border-radius:10px;min-height:48px;cursor:pointer}
-.radios input{width:20px;height:20px;accent-color:var(--red)}
-.consent{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
-.consent input{width:22px;height:22px;margin-top:3px;accent-color:var(--red);flex:none}
+.radios label{display:flex;align-items:center;gap:10px;margin:0;font-weight:500;background:var(--white);color:var(--ink);padding:12px 18px;border-radius:10px;min-height:48px;cursor:pointer}
+.radios input{width:20px;height:20px;accent-color:var(--red-btn)}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+.consent input{width:22px;height:22px;margin-top:3px;accent-color:var(--red-btn);flex:none}
 .consent input[aria-invalid=true]{outline:3px solid #FFB4AB;outline-offset:2px}
-.consent label{margin:0;font-weight:400;font-size:16px}
-.privacy{font-size:14px;line-height:1.5;margin:0 0 22px 34px;color:rgba(246,241,230,.85)}
+.consent label{margin:0;font-weight:400;font-size:15px}
+.privacy{font-size:13px;line-height:1.55;margin:0 0 18px 34px;color:var(--muted)}
 .privacy a{word-break:break-word}
-.price-note{font-weight:700;font-size:23px;margin:0 0 20px}
-button[type=submit]{font:inherit;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--red-btn);color:#fff;border:0;border-radius:999px;padding:16px 36px;min-height:48px;cursor:pointer;font-size:16px}
+.price-note{font-size:14px;margin:0 0 14px;color:var(--muted)}
+button[type=submit]{font:inherit;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--red-btn);color:var(--white);border:0;border-radius:999px;padding:14px 34px;min-height:48px;cursor:pointer;font-size:15px}
 button[type=submit]:hover{background:var(--red-hover)}
 button[disabled]{opacity:.6;cursor:wait}
-.result{margin-top:24px;padding:20px 24px;border-radius:14px;background:var(--cream);color:var(--ink);font-weight:500}
-.result[hidden]{display:none}
-.result strong{display:block;font-size:20px;margin-bottom:4px}
-.result.is-error{border-left:6px solid #C62828}
-.result.is-ok{border-left:6px solid var(--bg)}
-footer{padding:40px 0 56px;border-top:2px solid rgba(246,241,230,.2);font-size:16px;color:rgba(246,241,230,.85)}
-.footer-line{margin:0}
-.hp{position:absolute;left:-9999px}
 
-/* ticket shown after a successful "yes" registration */
+/* result after submitting */
+.result{margin-top:24px;padding:20px 22px;border-radius:14px;background:var(--white);color:var(--ink);font-weight:500}
+.result[hidden]{display:none}
+.result strong{display:block;font-size:20px;margin-bottom:4px;font-family:var(--head)}
+.result.is-error{border-left:6px solid #C62828}
+.result.is-ok{border-left:6px solid var(--red-btn)}
 .pay-box{margin-top:16px;padding:16px;border:2px solid var(--bg);border-radius:12px;background:#fff}
-.pay-title{margin:0 0 8px;font-size:20px;font-weight:700}
+.pay-title{margin:0 0 8px;font-size:20px;font-weight:700;font-family:var(--head)}
 .pay-box dl{margin:0}
 .pay-box dl div{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:6px 0;border-bottom:1px solid #e3ddd0}
 .pay-box dt{flex:0 0 132px;font-size:14px;color:#4a4538}
 .pay-box dd{margin:0;display:flex;gap:10px;align-items:center;font-weight:700;font-size:18px;overflow-wrap:anywhere}
-.copy-btn{font:inherit;font-size:14px;font-weight:700;background:var(--bg);color:#fff;border:0;border-radius:999px;padding:8px 14px;min-height:44px;min-width:44px;cursor:pointer}
-.pay-note{margin:10px 0 0;font-size:15px}
+.copy-btn{font:inherit;font-size:14px;font-weight:600;background:var(--bg);color:#fff;border:0;border-radius:999px;padding:8px 14px;min-height:44px;min-width:44px;cursor:pointer}
+.pay-note{margin:10px 0 0;font-size:14px;color:#4a4538}
 .ticket-out{margin-top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .ticket-out canvas{width:100%;max-width:300px;height:auto;border-radius:12px;border:2px solid var(--ink);background:#fff}
-.ticket-code{font-size:28px;font-weight:700;letter-spacing:.08em;margin:0}
-.save-ticket{font:inherit;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--cream);border:0;border-radius:999px;padding:12px 24px;min-height:48px;cursor:pointer;font-size:15px}
-.save-ticket:hover{background:var(--deep)}
+.ticket-code{font-size:28px;font-weight:700;letter-spacing:.08em;margin:0;font-family:var(--head)}
+.save-ticket{font:inherit;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--bg);color:var(--white);border:0;border-radius:999px;padding:12px 24px;min-height:48px;cursor:pointer;font-size:15px}
+.save-ticket:hover{background:var(--card)}
 .ticket-help{margin:0;font-size:15px}
+.hp{position:absolute;left:-9999px}
+
+footer{padding:28px 0 48px;border-top:1px solid var(--line);margin-top:24px}
+.footer-sponsor{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--tan)}
+.footer-line{margin:8px 0 0;font-size:13px;color:var(--muted)}
 
 /* ---------------------------------------------------------------- motion
-   Everything below runs ONLY when the visitor has not asked for reduced
-   motion. Content is fully visible without any of it. */
+   Runs ONLY when the visitor has not asked for reduced motion. Content is
+   fully visible without any of it. */
 @media (prefers-reduced-motion: no-preference){
   @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-  @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.2deg)}75%{transform:rotate(1.2deg)}}
   @keyframes pop{0%{opacity:0;transform:scale(.92)}60%{opacity:1;transform:scale(1.03)}100%{transform:scale(1)}}
 
-  /* hero title: MIVA STARS appears, 2026 pops in, WRAP slides down out from
-     under it, then PARTY slides out sideways from behind WRAP. Each word moves
-     through a fixed "slit" (clip-path moves with the transform), so it looks
-     like it comes out of the word before it. */
-  /* The slit edge stays put while the word moves (top inset 100% -> -6%,
-     left inset 100% -> 0%), so a word never shows over the one it comes from. */
+  /* title: MIVA STARS rises, 2026 pops in, WRAP slides down out from under
+     it, then PARTY slides out sideways from behind WRAP. Each word moves
+     through a fixed "slit" (clip-path moves with the transform), so it never
+     shows over the word it comes from. */
+  @keyframes year-pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.12)}100%{transform:none}}
   @keyframes wrap-out{
     0%{transform:translateY(-100%);clip-path:inset(100% -10% -20% -10%)}
     75%{transform:translateY(0);clip-path:inset(-6% -10% -20% -10%)}
@@ -133,34 +146,22 @@ footer{padding:40px 0 56px;border-top:2px solid rgba(246,241,230,.2);font-size:1
     75%{transform:translateX(0);clip-path:inset(-20% -10% -20% 0)}
     88%{transform:translateX(2%);clip-path:inset(-20% -10% -20% 0)}
     100%{transform:none;clip-path:inset(-20% -10% -20% -10%)}}
-  @keyframes year-pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.12)}100%{transform:none}}
-  .hero .eyebrow,.hero .t-miva,.hero .tag,.hero .organised,.hero .cta{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero .eyebrow,.hero .t-miva,.hero .tag,.hero .chips,.hero .cta{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
   .hero .t-miva{animation-delay:.1s}
+  .hero .t-year{transform-origin:left center;animation:year-pop .5s cubic-bezier(.2,.7,.2,1) .45s both}
   .hero .t-wrap{animation:wrap-out .7s cubic-bezier(.2,.7,.2,1) .8s both}
   .hero .t-party{animation:party-out .7s cubic-bezier(.2,.7,.2,1) 1.2s both}
-  .hero .t-year{transform-origin:left center;animation:year-pop .5s cubic-bezier(.2,.7,.2,1) .45s both}
-  .hero .tag,.hero .organised{animation-delay:.6s}
+  .hero .tag,.hero .chips{animation-delay:.6s}
   .hero .cta{animation-delay:.7s}
-  .r1{animation:pulse 6s ease-in-out infinite}
-  .r2{animation:pulse 6s ease-in-out infinite .4s}
-  .r3{animation:pulse 6s ease-in-out infinite .8s}
-  
-  /* buttons and chips lift a little */
-  .cta,button[type=submit],.chips li,.card{transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
+
+  .cta,button[type=submit],.card,.fact{transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
   .cta:hover,button[type=submit]:hover:not([disabled]){transform:translateY(-2px)}
-  .chips li:hover{transform:translateY(-3px) rotate(-2deg)}
-  .card:hover{transform:translateY(-4px);box-shadow:0 10px 0 -4px var(--red)}
+  .card:hover,.fact:hover{transform:translateY(-3px);box-shadow:0 8px 0 -4px var(--red)}
 
-  /* ticket wiggles on hover */
-  .ticket:hover{animation:wiggle .5s ease-in-out}
-
-  /* sections fade in as they scroll into view (browsers that support it;
-     others simply show them) */
+  /* sections fade in as they scroll into view (where supported) */
   @supports (animation-timeline: view()){
     .reveal .wrap{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
   }
-
-  /* result message pops in */
   .result:not([hidden]){animation:pop .45s cubic-bezier(.2,.7,.2,1)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

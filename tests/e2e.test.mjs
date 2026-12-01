@@ -282,25 +282,20 @@ test('privacy note: short version (no FormSubmit line, delete contact kept)', as
   await context.close();
 });
 
-test('hero: event name shown, and title text never overlaps the corner circles (phone to wide screen)', async () => {
+test('hero (flyer style): name, tagline, chips, photo strip; nothing spills sideways (phone to wide screen)', async () => {
   for (const width of [320, 390, 768, 1024, 1280, 1920]) {
-    const { page, context } = await openPage(null, { viewport: { width, height: 800 }, reducedMotion: 'reduce' });
+    const { page, context, problems } = await openPage(null, { viewport: { width, height: 800 }, reducedMotion: 'reduce' });
     assert.match(await page.innerText('h1'), /MIVA\s+STARS\s+2026\s+WRAP\s*PARTY/i);
-    const hit = await page.evaluate(() => {
-      // rectangles of the actual text (letters), not of the block boxes around them
-      const lines = [];
-      for (const sel of ['.hero .eyebrow', '.hero h1', '.hero .tag', '.hero .organised', '.hero .cta']) {
-        const walk = document.createTreeWalker(document.querySelector(sel), NodeFilter.SHOW_TEXT);
-        while (walk.nextNode()) {
-          if (!walk.currentNode.textContent.trim()) continue;
-          const rg = document.createRange(); rg.selectNodeContents(walk.currentNode); lines.push(...rg.getClientRects());
-        }
-      }
-      const r = document.querySelector('.r1').getBoundingClientRect();
-      const cx = r.left + r.width / 2, cy = r.top + r.height / 2, rad = r.width / 2;
-      return lines.some((l) => Math.hypot(Math.max(l.left, Math.min(cx, l.right)) - cx, Math.max(l.top, Math.min(cy, l.bottom)) - cy) < rad);
+    assert.equal(await page.innerText('.hero .tag'), 'We study online. This time, we meet in real life.');
+    assert.deepEqual((await page.locator('.hero .chips li').allInnerTexts()).map((t) => t.toUpperCase()), ['MUSIC', 'GAMES', 'DANCING', 'GOOD VIBES']);
+    const strip = await page.evaluate(() => {
+      const i = document.querySelector('.strip img');
+      return { loaded: i.complete && i.naturalWidth > 0, alt: i.getAttribute('alt'), sw: document.documentElement.scrollWidth, w: innerWidth };
     });
-    assert.equal(hit, false, `overlap at ${width}px`);
+    assert.ok(strip.loaded, 'photo strip loads (allowed by the CSP)');
+    assert.equal(strip.alt, '', 'decorative photo is hidden from screen readers');
+    assert.ok(strip.sw <= strip.w, `no sideways scroll at ${width}px`);
+    assert.deepEqual(problems, []);
     await context.close();
   }
 });
@@ -314,18 +309,21 @@ test('sponsors card with WhatsApp link', async () => {
   await context.close();
 });
 
-test('the gate fee shown is ₦1,500 (the old ₦1,000 line is gone)', async () => {
+test('gate fee ₦1,500 in the red box; no-refunds line small and only once; date/time/venue', async () => {
   const { page, context } = await openPage(null);
   const text = await page.locator('body').innerText();
   assert.doesNotMatch(text, /1,000/);
-  assert.match(text, /Gate fee is ₦1,500 per person\. No refunds\./i);
+  assert.match(await page.innerText('.fee'), /Gate fee per person\s+₦1,500\s+Register now to secure your ticket\./i);
+  assert.match(await page.innerText('.price-note'), /^Gate fee ₦1,500 per person\. No refunds\.$/);
   assert.match(text, /16th December 2026/);
   assert.match(text, /11 AM – 5:30 PM/);
   assert.match(text, /Millennium Park, Abuja/);
   assert.doesNotMatch(text, /Children/);
   assert.doesNotMatch(text, /10 AM/);
   assert.doesNotMatch(text, /3,000|22nd December|22 December/);
-  assert.match(await page.innerText('.ticket .stub'), /Gate fee/i);
+  // "No refunds" is said once, in small print by the Submit button
+  assert.equal((text.match(/No refunds/gi) || []).length, 1);
+  assert.ok(await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('.price-note')).fontSize) <= 15));
   assert.doesNotMatch(text, /Admit one/i);
   await context.close();
 });
@@ -574,7 +572,7 @@ test('reduced motion: animations are switched off', async () => {
     getComputedStyle(document.querySelector('.t-wrap')).animationName,
     getComputedStyle(document.querySelector('.t-party')).animationName,
     getComputedStyle(document.querySelector('.t-year')).animationName,
-    getComputedStyle(document.querySelector('.r1')).animationName
+    getComputedStyle(document.querySelector('.hero .chips')).animationName
   ]);
   assert.deepEqual(anim, ['none', 'none', 'none', 'none', 'none']);
   await context.close();
@@ -595,8 +593,8 @@ test('title animation order: MIVA, then WRAP comes out of it, then PARTY, then 2
 
 test('motion allowed: hero animations are active', async () => {
   const { page, context } = await openPage(null, { reducedMotion: 'no-preference' });
-  const anim = await page.evaluate(() => getComputedStyle(document.querySelector('.r1')).animationName);
-  assert.equal(anim, 'pulse');
+  const anim = await page.evaluate(() => getComputedStyle(document.querySelector('.hero .chips')).animationName);
+  assert.equal(anim, 'rise');
   await context.close();
 });
 

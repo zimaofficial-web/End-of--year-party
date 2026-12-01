@@ -204,11 +204,11 @@
     canvas.width = W; canvas.height = H;
     var g = canvas.getContext('2d');
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H);
-    g.fillStyle = '#09314F'; g.fillRect(0, 0, W, 120);
+    g.fillStyle = '#022239'; g.fillRect(0, 0, W, 120);
     g.fillStyle = '#E43B31'; g.fillRect(0, 112, W, 8);
-    g.fillStyle = '#FFFFFF'; g.font = 'bold 54px "Space Grotesk", system-ui, sans-serif';
+    g.fillStyle = '#FFFFFF'; g.font = 'bold 54px "Jost", system-ui, sans-serif';
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = 'bold 34px "Space Grotesk", system-ui, sans-serif';
+    g.font = 'bold 34px "Jost", system-ui, sans-serif';
     g.fillText('MIVA STARS 2026 WRAP PARTY', W / 2, 62);
     var x0 = (W - size) / 2, y0 = 140;
     g.fillStyle = '#ffffff'; g.fillRect(x0, y0, size, size);
@@ -219,12 +219,12 @@
       }
     }
     var ty = y0 + size + 50;
-    g.fillStyle = '#09314F'; g.font = 'bold 48px "Space Grotesk", system-ui, sans-serif';
+    g.fillStyle = '#022239'; g.font = 'bold 48px "Jost", system-ui, sans-serif';
     g.fillText(code, W / 2, ty);
-    g.font = '28px "Space Grotesk", system-ui, sans-serif';
+    g.font = '28px "Jost", system-ui, sans-serif';
     var shown = name.length > 32 ? name.slice(0, 31) + '\u2026' : name;
     g.fillText(shown, W / 2, ty + 52);
-    g.font = '22px "Space Grotesk", system-ui, sans-serif'; g.fillStyle = '#444';
+    g.font = '22px "Jost", system-ui, sans-serif'; g.fillStyle = '#444';
     g.fillText('16 December 2026 \u00b7 Millennium Park, Abuja', W / 2, ty + 96);
     g.fillText('Valid once payment is confirmed. One entry only.', W / 2, ty + 130);
     canvas.setAttribute('role', 'img');
