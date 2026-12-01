@@ -23,14 +23,15 @@
 // Response: { "result": "ok" | "not_authorized" | "invalid_email" | "invalid_role"
 //             | "weak_password" | "not_found" | "not_admin" | "error" }
 
-const ALLOWED_ORIGIN = 'https://miva-fest-admin.vercel.app';
+// The admin site's addresses. Browsers may call this helper only from these.
+const ALLOWED_ORIGINS = ['https://miva-fest-admin.vercel.app', 'https://miva-stars-admin.vercel.app'];
 const TIMEOUT_MS = 10000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Browsers may call this only from the admin site.
-function cors(): Record<string, string> {
+// Echo the caller's origin only if it is one of the admin site's addresses.
+function cors(origin: string | null): Record<string, string> {
   return {
-    'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
+    'Access-Control-Allow-Origin': origin && ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
     'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Vary': 'Origin'
@@ -100,7 +101,7 @@ function weak(status: number, data: unknown): boolean {
 }
 
 export async function handle(req: Request): Promise<Response> {
-  const headers = { ...cors(), 'Content-Type': 'application/json' };
+  const headers = { ...cors(req.headers.get('origin')), 'Content-Type': 'application/json' };
   const reply = (status: number, body: Record<string, unknown>) => new Response(JSON.stringify(body), { status, headers });
   if (req.method === 'OPTIONS') return new Response('ok', { headers });
   if (req.method !== 'POST') return reply(405, { result: 'error' });

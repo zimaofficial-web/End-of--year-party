@@ -112,9 +112,15 @@ test('create: unknown role refused; failure to grant access reports an error', a
   assert.equal(await result(res), 'error');
 });
 
-test('browser rules: preflight answered, only the admin site may call it', async () => {
-  const res = await handle(new Request('https://fn/admin-users', { method: 'OPTIONS', headers: { origin: 'https://evil.example' } }));
-  assert.equal(res.status, 200);
-  assert.equal(res.headers.get('access-control-allow-origin'), 'https://miva-fest-admin.vercel.app');
-  assert.match(res.headers.get('access-control-allow-headers'), /authorization/);
+test('browser rules: both admin-site addresses allowed; any other site is not', async () => {
+  const pre = (origin) => handle(new Request('https://fn/admin-users', { method: 'OPTIONS', headers: { origin } }));
+  for (const ok of ['https://miva-fest-admin.vercel.app', 'https://miva-stars-admin.vercel.app']) {
+    const res = await pre(ok);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('access-control-allow-origin'), ok);
+    assert.match(res.headers.get('access-control-allow-headers'), /authorization/);
+  }
+  const bad = await pre('https://evil.example');
+  assert.notEqual(bad.headers.get('access-control-allow-origin'), 'https://evil.example');
+  assert.notEqual(bad.headers.get('access-control-allow-origin'), '*');
 });
