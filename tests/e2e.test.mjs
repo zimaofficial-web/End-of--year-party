@@ -316,10 +316,10 @@ test('gate fee ₦1,500 in the red box; no-refunds line small and only once; dat
   assert.match(await page.innerText('.fee'), /Gate fee per person\s+₦1,500\s+Register now to secure your ticket\./i);
   assert.match(await page.innerText('.price-note'), /^Gate fee ₦1,500 per person\. No refunds\.$/);
   assert.match(text, /16th December 2026/);
-  assert.match(text, /11 AM – 5:30 PM/);
+  assert.match(text, /10 AM – 5:30 PM/);
   assert.match(text, /Millennium Park, Abuja/);
   assert.doesNotMatch(text, /Children/);
-  assert.doesNotMatch(text, /10 AM/);
+  assert.doesNotMatch(text, /11 AM/);
   assert.doesNotMatch(text, /3,000|22nd December|22 December/);
   // "No refunds" is said once, in small print by the Submit button
   assert.equal((text.match(/No refunds/gi) || []).length, 1);
